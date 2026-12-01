@@ -1,0 +1,22 @@
+{
+  "name": "aervanta-travels-kashmir",
+  "version": "1.0.0",
+  "description": "AERVANTA TRAVELS - Luxury Kashmir Tourism Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "serve": "python -m http.server 3000",
+    "dev": "python -m http.server 3000"
+  },
+  "keywords": [
+    "kashmir",
+    "travel",
+    "tourism",
+    "aervanta-travels",
+    "srinagar",
+    "gulmarg",
+    "pahalgam"
+  ],
+  "author": "Zahid Maqbool & Sajad Ahmad Reshi",
+  "license": "ISC"
+}

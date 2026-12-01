@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERVANTA TRAVELS | Luxury Kashmir Tour Packages & Handcrafted Journeys</title>
+  
+  <meta name="description" content="Explore paradise with Aervanta Travels. Luxury, cinematic, and handcrafted Kashmir tour packages covering Srinagar, Gulmarg, Pahalgam, Sonamarg, and offbeat valleys. Founder: Zahid Maqbool, Co-Founder: Sajad Ahmad Reshi. Contact: 6006398962.">
+  <meta name="keywords" content="Aervanta Travels, Kashmir Tour Packages, Kashmir Tourism, Gulmarg Gondola, Srinagar Houseboats, Pahalgam Betaab Valley, Sonamarg, Kashmir Honeymoon, Zahid Maqbool, Sajad Ahmad Reshi">
+  <meta name="author" content="Aervanta Travels">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b35'><path d='M12 2L2 22h20L12 2zm0 4.5l5.5 11h-11L12 6.5z'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Clean, Compact Luxury Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. NAVBAR – CLEAN, COMPACT, 1 HORIZONTAL LINE (ONLY BRAND LOGO, NO BORDER)
+       ========================================================================= -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container navbar-inner">
+      <!-- Company Brand Logo (Only circular logo, no text, no border) -->
+      <a href="index.html" class="brand-logo" aria-label="AERVANTA TRAVELS">
+        <img src="images/logo.png" alt="AERVANTA TRAVELS" class="brand-logo-img">
+      </a>
+
+      <!-- 1 Horizontal Line Menu Links -->
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="packages.html" class="nav-link">Kashmir Packages</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="why-choose-us.html" class="nav-link">Why Choose Us</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="testimonials.html" class="nav-link">Testimonials</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Compact Actions -->
+      <div class="nav-actions">
+        <a href="tel:6006398962" class="nav-phone-link">
+          <i data-lucide="phone-call"></i>
+          <span data-bind="phone">6006398962</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-sm">
+          <span>Book Your Trip</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileDrawer">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div>
+          <span class="brand-name" style="font-size: 1.1rem;">AERVANTA</span>
+          <div class="brand-sub">Travels Kashmir</div>
+        </div>
+        <button id="closeDrawerBtn" style="color: #fff; font-size: 1.4rem;">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav style="display: flex; flex-direction: column; gap: 14px;">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="packages.html" class="nav-link">Kashmir Packages</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="why-choose-us.html" class="nav-link">Why Choose Us</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="testimonials.html" class="nav-link">Testimonials</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link" style="color: var(--sunset-orange);"><i data-lucide="lock" style="width:13px; height:13px; display:inline;"></i> Admin Portal</a>
+      </nav>
+    </div>
+
+    <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 10px;">
+      <a href="tel:6006398962" class="btn btn-secondary btn-sm" style="width: 100%;">
+        <i data-lucide="phone"></i> 6006398962
+      </a>
+      <a href="contact.html" class="btn btn-primary btn-sm" style="width: 100%;">
+        Plan Your Trip
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       2. HERO BACKGROUND VIDEO (AUTOPLAY, MUTED, LOOP, PLAYSINLINE)
+       ========================================================================= -->
+  <section class="hero-slider-section" id="home">
+    <div class="hero-video-wrap">
+      <video class="hero-bg-video" autoplay muted loop playsinline id="heroBackgroundVideo">
+        <source src="public/videos/hero-video.mp4" type="video/mp4">
+        <source src="public/videos/hero-video.mov" type="video/quicktime">
+        <source src="public/videos/hero-video.webm" type="video/webm">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <i data-lucide="sparkles" style="width: 14px; height: 14px; color: var(--sunset-orange);"></i>
+        <span>AERVANTA TRAVELS</span>
+      </div>
+
+      <h1 class="hero-title">
+        Explore the Paradise of <span class="text-gradient">Kashmir</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Discover breathtaking landscapes, unforgettable journeys and handcrafted Kashmir holiday packages.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#packages" class="btn btn-primary btn-lg">
+          <i data-lucide="compass" style="width: 16px; height: 16px;"></i>
+          <span>Explore Packages</span>
+        </a>
+        <a href="contact.html" class="btn btn-secondary btn-lg">
+          <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+          <span>Plan Your Trip</span>
+        </a>
+        <a href="https://wa.me/916006398962?text=Hello%20Aervanta%20Travels,%20I%20would%20like%20to%20plan%20a%20Kashmir%20trip." target="_blank" class="btn btn-whatsapp btn-lg dynamic-whatsapp-link">
+          <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SMALL TRAVEL HIGHLIGHTS / TRUST POINTS
+       ========================================================================= -->
+  <div class="trust-strip">
+    <div class="container trust-strip-inner">
+      <div class="trust-item">
+        <i data-lucide="shield-check"></i>
+        <span>100% Customized Itineraries</span>
+      </div>
+      <div class="trust-item">
+        <i data-lucide="mountain"></i>
+        <span>Local Kashmir Travel Experts</span>
+      </div>
+      <div class="trust-item">
+        <i data-lucide="car"></i>
+        <span>Dedicated Heated Private Fleet</span>
+      </div>
+      <div class="trust-item">
+        <i data-lucide="clock"></i>
+        <span>24/7 On-Ground Concierge</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. KASHMIR TOUR PACKAGES – COMPACT ORANGE-BORDERED CARDS (3 PER ROW)
+       ========================================================================= -->
+  <section class="section section-dark" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">
+          <i data-lucide="sparkles"></i> Handcrafted Experiences
+        </div>
+        <h2 class="section-title">
+          Signature Kashmir <span class="text-gradient">Tour Packages</span>
+        </h2>
+        <p class="section-subtitle">
+          Each package features private heated transport, handpicked scenic stays, authentic houseboats, and transparent quotations.
+        </p>
+      </div>
+
+      <!-- 3 Cards per row grid -->
+      <div class="packages-grid" id="packagesGrid">
+        <!-- Rendered dynamically by js/app.js with 100% UNIQUE images -->
+      </div>
+
+      <div style="text-align: center; margin-top: 36px;">
+        <a href="packages.html" class="btn btn-primary" style="padding: 12px 32px; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+          <span>View All Packages</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. DESTINATIONS SECTION – HORIZONTAL CAROUSEL / SLIDER
+       ========================================================================= -->
+  <section class="section section-deep" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">
+          <i data-lucide="map"></i> Visual Destinations Guide
+        </div>
+        <h2 class="section-title">
+          Discover the Magic of <span class="text-gradient">Kashmir</span>
+        </h2>
+        <p class="section-subtitle">
+          Slide through 10 iconic valleys, glaciers, and mountain retreats. Every destination features location-specific photography.
+        </p>
+      </div>
+
+      <!-- Horizontal Carousel Slider -->
+      <div class="dest-slider-container">
+        <div class="dest-slider-track" id="destSliderTrack">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+
+        <!-- Slider Navigation Controls -->
+        <div class="dest-slider-controls">
+          <div class="dest-slider-arrows">
+            <button class="dest-arrow-btn" id="destPrevBtn" aria-label="Previous Destinations">
+              <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+            </button>
+            <button class="dest-arrow-btn" id="destNextBtn" aria-label="Next Destinations">
+              <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+            </button>
+          </div>
+
+          <div class="dest-slider-dots" id="destSliderDots">
+            <!-- Rendered by js/app.js -->
+          </div>
+
+          <a href="destinations.html" class="btn btn-outline-sunset btn-sm">
+            <span>All 10 Destinations</span>
+            <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. WHY CHOOSE AERVANTA TRAVELS (COMPACT 6 BENEFIT CARDS)
+       ========================================================================= -->
+  <section class="section section-dark" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">
+          <i data-lucide="award"></i> The Aervanta Distinction
+        </div>
+        <h2 class="section-title">
+          Why Choose <span class="text-gradient">AERVANTA TRAVELS</span>
+        </h2>
+        <p class="section-subtitle">
+          Headquartered at Dhobhiwan, Kunzer on the Gulmarg highway, we deliver true Kashmiri hospitality, private transport, and 24/7 reliability.
+        </p>
+      </div>
+
+      <div class="why-grid" id="whyUsGrid">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. COMPACT TESTIMONIALS SECTION
+       ========================================================================= -->
+  <section class="section section-deep" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-pill">
+          <i data-lucide="heart"></i> Traveler Voices
+        </div>
+        <h2 class="section-title">
+          Stories from Our <span class="text-gradient">Cherished Guests</span>
+        </h2>
+      </div>
+
+      <div id="testimonialCompactContainer">
+        <!-- Rendered by js/app.js -->
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px;">
+        <button class="dest-arrow-btn" id="testCompactPrev" aria-label="Previous review">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        </button>
+        <button class="dest-arrow-btn" id="testCompactNext" aria-label="Next review">
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. SMALL CONTACT / ENQUIRY CALL-TO-ACTION BANNER
+       ========================================================================= -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="home-cta-box">
+        <div class="home-cta-text">
+          <h3>Ready to Plan Your Dream Kashmir Vacation?</h3>
+          <p>Get in touch with Zahid Maqbool (Founder), Sajad Ahmad Reshi (Co-Founder), and our Kashmir travel team for handcrafted itineraries, private heated cab bookings, and luxury houseboats.</p>
+        </div>
+        <div class="home-cta-actions">
+          <a href="contact.html" class="btn btn-primary">
+            <i data-lucide="calendar"></i> Custom Quotation
+          </a>
+          <a href="https://wa.me/916006398962?text=Hello%20Aervanta%20Travels,%20I%20am%20ready%20to%20plan%20my%20Kashmir%20trip." target="_blank" class="btn btn-whatsapp dynamic-whatsapp-link">
+            <i data-lucide="message-circle"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       9. CLEAN FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div>
+                <!-- Company Brand Logo (Only logo, no text, no border) -->
+      <a href="index.html" class="brand-logo" aria-label="AERVANTA TRAVELS">
+        <img src="images/logo.png" alt="AERVANTA TRAVELS" class="brand-logo-img">
+      </a>
+          <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-top: 10px;">
+            Licensed Kashmir travel company dedicated to handcrafted journeys, scenic houseboats, and 24/7 mountain assistance.
+          </p>
+        </div>
+
+        <!-- Dedicated Pages Navigation -->
+        <div>
+          <h4 class="footer-col-title">Explore Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Home</a></li>
+            <li><a href="packages.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Kashmir Packages</a></li>
+            <li><a href="destinations.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Destinations</a></li>
+            <li><a href="why-choose-us.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Why Choose Us</a></li>
+            <li><a href="about.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> About Us</a></li>
+            <li><a href="gallery.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Photo Gallery</a></li>
+            <li><a href="testimonials.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Testimonials</a></li>
+            <li><a href="contact.html" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Contact & Bookings</a></li>
+          </ul>
+        </div>
+
+        <!-- Top Destinations -->
+        <div>
+          <h4 class="footer-col-title">Top Destinations</h4>
+          <ul class="footer-links">
+            <li><a href="destination-detail.html?id=dest-1" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Srinagar & Dal Lake</a></li>
+            <li><a href="destination-detail.html?id=dest-2" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Gulmarg & Gondola</a></li>
+            <li><a href="destination-detail.html?id=dest-3" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Pahalgam Betaab Valley</a></li>
+            <li><a href="destination-detail.html?id=dest-4" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Sonamarg Glaciers</a></li>
+            <li><a href="destination-detail.html?id=dest-5" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Doodhpathri Meadow</a></li>
+            <li><a href="destination-detail.html?id=dest-7" class="footer-link"><i data-lucide="chevron-right" style="width:12px; height:12px;"></i> Gurez Valley</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="footer-col-title">Kunzer Office</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i data-lucide="user"></i>
+              <span><strong>Zahid Maqbool</strong> (Founder) &amp; <strong>Sajad Ahmad Reshi</strong> (Co-Founder)</span>
+            </div>
+            <div class="footer-contact-item">
+              <i data-lucide="phone"></i>
+              <a href="tel:6006398962" style="color:#fff;" data-bind="phoneFormatted">+91 6006398962</a>
+            </div>
+            <div class="footer-contact-item">
+              <i data-lucide="mail"></i>
+              <a href="mailto:aervantatravelss@gmail.com" data-bind="email">aervantatravelss@gmail.com</a>
+            </div>
+            <div class="footer-contact-item">
+              <i data-lucide="map-pin"></i>
+              <span data-bind="officeAddress">Dhobhiwan, Kunzer, 193404, Kashmir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong data-bind="brandName">AERVANTA TRAVELS</strong>. All Rights Reserved.</p>
+        <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+          <span>Licensed Kashmir Tour Operator</span>
+          <span>•</span>
+          <span>Prepared by <a href="https://deenxconsultancy.com/" target="_blank" rel="noopener noreferrer" style="color: var(--sunset-peach); font-weight: 600; text-decoration: none;">deenxconsultancy.com</a></span>
+          <span>•</span>
+          <a href="admin.html" style="color: var(--sunset-peach);">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/916006398962?text=Hello%20Aervanta%20Travels,%20I%20would%20like%20to%20enquire%20about%20Kashmir%20packages." target="_blank" class="floating-whatsapp-btn dynamic-whatsapp-link" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16 2.5C8.544 2.5 2.5 8.544 2.5 16c0 2.627.75 5.08 2.052 7.159L3.06 28.94l6.012-1.467A13.43 13.43 0 0016 29.5c7.456 0 13.5-6.044 13.5-13.5S23.456 2.5 16 2.5zm0 24.636c-2.224 0-4.3-.615-6.082-1.688l-.436-.261-3.57.871.886-3.486-.285-.453A11.127 11.127 0 014.864 16c0-6.14 4.996-11.136 11.136-11.136 6.14 0 11.136 4.996 11.136 11.136 0 6.14-4.996 11.136-11.136 11.136zm6.104-8.318c-.334-.167-1.977-.975-2.283-1.086-.307-.112-.53-.167-.753.167-.223.334-.863 1.086-1.059 1.309-.195.223-.39.251-.724.084-.334-.167-1.41-.52-2.686-1.658-.992-.885-1.662-1.978-1.857-2.312-.195-.334-.02-.515.147-.681.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.112-.223.056-.418-.028-.585-.084-.167-.753-1.812-1.031-2.482-.271-.652-.547-.564-.753-.574l-.642-.011c-.223 0-.585.084-.891.418-.307.334-1.171 1.144-1.171 2.789s1.199 3.235 1.366 3.458c.167.223 2.36 3.604 5.717 5.054.799.345 1.423.551 1.91.706.804.256 1.536.22 2.115.133.646-.096 1.977-.808 2.256-1.589.279-.78.279-1.449.195-1.589-.084-.139-.307-.223-.642-.39z"/>
+    </svg>
+  </a>
+
+  <!-- Package Details Modal -->
+  <div class="custom-modal" id="packageModal">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" aria-label="Close">&times;</button>
+      <div id="packageModalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

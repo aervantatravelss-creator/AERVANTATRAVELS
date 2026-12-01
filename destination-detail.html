@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Destination | AERVANTA TRAVELS</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b35'><path d='M12 2L2 22h20L12 2zm0 4.5l5.5 11h-11L12 6.5z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dest-hero {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 40px;
+    }
+    .dest-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .dest-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 13, 24, 0.3) 0%, rgba(7, 13, 24, 0.95) 100%);
+    }
+    .dest-content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 36px;
+    }
+    @media (max-width: 850px) {
+      .dest-content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+            <!-- Company Brand Logo (Only logo, no text, no border) -->
+      <a href="index.html" class="brand-logo" aria-label="AERVANTA TRAVELS">
+        <img src="images/logo.png" alt="AERVANTA TRAVELS" class="brand-logo-img">
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="packages.html" class="nav-link">Kashmir Packages</a>
+        <a href="destinations.html" class="nav-link active">Destinations</a>
+        <a href="why-choose-us.html" class="nav-link">Why Choose Us</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="testimonials.html" class="nav-link">Testimonials</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:6006398962" class="nav-phone-link"><i data-lucide="phone-call"></i> 6006398962</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Your Trip</a>
+        <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="destDetailWrapper">
+    <!-- Rendered dynamically -->
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 AERVANTA TRAVELS. All Rights Reserved.</p>
+        <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+          <div>Dhobhiwan, Kunzer, 193404, Kashmir • Phone: 6006398962</div>
+          <span>•</span>
+          <span>Prepared by <a href="https://deenxconsultancy.com/" target="_blank" rel="noopener noreferrer" style="color: var(--sunset-peach); font-weight: 600; text-decoration: none;">deenxconsultancy.com</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/916006398962" target="_blank" class="floating-whatsapp-btn"><i data-lucide="message-circle"></i></a>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const destId = params.get("id") || "dest-1";
+      const dests = window.DataStore ? window.DataStore.getDestinations() : window.DEFAULT_DESTINATIONS;
+      const dest = dests.find(d => d.id === destId) || dests[0];
+
+      document.title = `${dest.name} | AERVANTA TRAVELS Kashmir`;
+
+      const wrapper = document.getElementById("destDetailWrapper");
+      wrapper.innerHTML = `
+        <div class="dest-hero">
+          <img src="${dest.image}" alt="${dest.name}" class="dest-hero-bg">
+          <div class="dest-hero-overlay"></div>
+          <div class="container" style="position:relative; z-index:2;">
+            <a href="destinations.html" class="btn btn-secondary btn-sm" style="margin-bottom: 12px; display:inline-flex;">
+              <i data-lucide="arrow-left" style="width:12px; height:12px;"></i> Back to All Destinations
+            </a>
+            <div class="section-pill" style="margin-bottom:6px;">${dest.tagline}</div>
+            <h1 class="section-title" style="margin-bottom:6px;">${dest.name}</h1>
+            <div style="color:var(--sky-blue); font-size:0.9rem; font-weight:600;">
+              <span>Altitude: ${dest.altitude}</span> • <span>Location: ${dest.distance}</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section section-dark">
+          <div class="container">
+            <div class="dest-content-grid">
+              <div>
+                <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:#fff; margin-bottom:12px;">About ${dest.name}</h3>
+                <p style="color:var(--text-mist); font-size:0.95rem; line-height:1.75; margin-bottom:28px;">
+                  ${dest.description}
+                </p>
+
+                <h4 style="font-family:var(--font-serif); font-size:1.2rem; color:#fff; margin-bottom:14px;">Top Sightseeing & Highlights</h4>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:30px;">
+                  ${(dest.highlights || []).map(hl => `
+                    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-md); padding:12px 14px; font-size:0.85rem; color:var(--text-cloud); display:flex; align-items:center; gap:8px;">
+                      <i data-lucide="sparkles" style="width:14px; height:14px; color:var(--sunset-orange);"></i>
+                      ${hl}
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div style="background:rgba(255,107,53,0.08); border:1px solid var(--border-orange); border-radius:var(--radius-lg); padding:22px; margin-top:20px;">
+                  <h4 style="color:#fff; font-size:1.1rem; margin-bottom:6px;">Experience ${dest.name} with Aervanta Travels</h4>
+                  <p style="font-size:0.85rem; color:var(--text-mist); margin-bottom:14px;">
+                    We offer dedicated private heated cabs from Srinagar, verified hotel/resort accommodations, local guides, and 24/7 mountain assistance.
+                  </p>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://wa.me/916006398962?text=${encodeURIComponent('Hello Aervanta Travels, I would like to plan a visit to ' + dest.name)}" target="_blank" class="btn btn-whatsapp btn-sm">
+                      <i data-lucide="message-circle"></i> Chat on WhatsApp
+                    </a>
+                    <a href="contact.html" class="btn btn-primary btn-sm">
+                      Request Custom Quotation
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sidebar Card -->
+              <div>
+                <div style="background:var(--bg-card); border:1px solid var(--border-orange); border-radius:var(--radius-lg); padding:24px; position:sticky; top:90px;">
+                  <h4 style="font-family:var(--font-serif); font-size:1.15rem; color:#fff; margin-bottom:12px;">Quick Travel Guide</h4>
+                  <ul style="font-size:0.84rem; color:var(--text-mist); display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+                    <li><strong>Best Season:</strong> April - Oct (Spring/Summer), Dec - Feb (Snow)</li>
+                    <li><strong>Recommended Stay:</strong> 1 - 2 Nights</li>
+                    <li><strong>Ideal For:</strong> Couples, Families, Nature Lovers</li>
+                    <li><strong>Helpline:</strong> +91 6006398962</li>
+                  </ul>
+                  <a href="packages.html" class="btn btn-primary btn-sm" style="width:100%;">View Kashmir Packages</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

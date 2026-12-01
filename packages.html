@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kashmir Tour Packages | AERVANTA TRAVELS</title>
+  
+  <meta name="description" content="Browse handcrafted Kashmir tour packages by Aervanta Travels. Honeymoon specials, family holidays, Gulmarg snow adventure, luxury retreats, and grand tours.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b35'><path d='M12 2L2 22h20L12 2zm0 4.5l5.5 11h-11L12 6.5z'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      padding: 70px 0 45px 0;
+      background: radial-gradient(circle at center, rgba(255, 107, 53, 0.08), transparent 60%), #070d18;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .filter-pills-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-cloud);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--grad-sunset);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+            <!-- Company Brand Logo (Only logo, no text, no border) -->
+      <a href="index.html" class="brand-logo" aria-label="AERVANTA TRAVELS">
+        <img src="images/logo.png" alt="AERVANTA TRAVELS" class="brand-logo-img">
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="packages.html" class="nav-link active">Kashmir Packages</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="why-choose-us.html" class="nav-link">Why Choose Us</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="testimonials.html" class="nav-link">Testimonials</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:6006398962" class="nav-phone-link"><i data-lucide="phone-call"></i> 6006398962</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Your Trip</a>
+        <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-pill"><i data-lucide="sparkles"></i> 8 Handcrafted Itineraries</div>
+      <h1 class="section-title">Kashmir <span class="text-gradient">Tour Packages</span></h1>
+      <p class="section-subtitle">
+        Every package has its own unique, verified scenery. Private heated cabs, luxury houseboats, and 24/7 mountain assistance.
+      </p>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section class="section section-dark">
+    <div class="container">
+      <!-- Filter Pills -->
+      <div class="filter-pills-row">
+        <button class="filter-btn active" data-category="all">All Packages</button>
+        <button class="filter-btn" data-category="Popular">Popular Highlights</button>
+        <button class="filter-btn" data-category="Honeymoon">Honeymoon Specials</button>
+        <button class="filter-btn" data-category="Family">Family Holidays</button>
+        <button class="filter-btn" data-category="Adventure">Snow & Adventure</button>
+        <button class="filter-btn" data-category="Luxury">Luxury Retreats</button>
+        <button class="filter-btn" data-category="Budget">Budget Friendly</button>
+        <button class="filter-btn" data-category="Grand">Grand 8-Day</button>
+      </div>
+
+      <div class="packages-grid" id="packagesCatalogGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 AERVANTA TRAVELS. All Rights Reserved.</p>
+        <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+          <div>Dhobhiwan, Kunzer, 193404, Kashmir • Phone: 6006398962</div>
+          <span>•</span>
+          <span>Prepared by <a href="https://deenxconsultancy.com/" target="_blank" rel="noopener noreferrer" style="color: var(--sunset-peach); font-weight: 600; text-decoration: none;">deenxconsultancy.com</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="custom-modal" id="packageModal">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" aria-label="Close">&times;</button>
+      <div id="packageModalContent"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/916006398962?text=Hello%20Aervanta%20Travels" target="_blank" class="floating-whatsapp-btn"><i data-lucide="message-circle"></i></a>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("packagesCatalogGrid");
+      const pkgs = window.DataStore ? window.DataStore.getPackages() : window.DEFAULT_PACKAGES;
+
+      function render(filter = "all") {
+        let list = pkgs;
+        if (filter !== "all") list = pkgs.filter(p => p.category.toLowerCase() === filter.toLowerCase());
+
+        grid.innerHTML = list.map(pkg => `
+          <div class="package-card" data-package-id="${pkg.id}">
+            <div class="package-img-wrap">
+              <img src="${pkg.image}" alt="${pkg.title}" class="package-img" loading="lazy">
+              ${pkg.badge ? `<span class="package-badge">${pkg.badge}</span>` : ''}
+              <span class="package-duration-tag"><i data-lucide="clock" style="width:12px; height:12px;"></i> ${pkg.duration}</span>
+            </div>
+            <div class="package-body">
+              <h3 class="package-title">${pkg.title}</h3>
+              <div class="package-route"><i data-lucide="map-pin"></i> <span>${pkg.route}</span></div>
+              <p class="package-desc">${pkg.shortDesc}</p>
+              <div class="package-features">
+                ${(pkg.features || []).slice(0, 3).map(f => `
+                  <div class="package-feature-item"><i data-lucide="check"></i> <span>${f}</span></div>
+                `).join('')}
+              </div>
+              <div class="package-card-footer">
+                <button class="btn btn-secondary btn-sm view-package-btn" data-id="${pkg.id}">View Details</button>
+                <a href="https://wa.me/916006398962?text=${encodeURIComponent('Hello Aervanta Travels, I would like to enquire about ' + pkg.title)}" target="_blank" class="btn btn-primary btn-sm">Enquire Now</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        if (window.lucide) window.lucide.createIcons();
+
+        grid.querySelectorAll(".view-package-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-id");
+            const targetPkg = pkgs.find(p => p.id === id);
+            if (!targetPkg) return;
+            const modal = document.getElementById("packageModal");
+            const modalContent = document.getElementById("packageModalContent");
+            modalContent.innerHTML = `
+              <img id="pkgModalHeroImg" src="${targetPkg.image}" alt="${targetPkg.title}" class="modal-hero-img">
+              ${targetPkg.gallery && targetPkg.gallery.length > 1 ? `
+                <div style="display: flex; gap: 8px; padding: 10px 20px; background: rgba(2, 6, 23, 0.95); border-bottom: 1px solid rgba(255, 107, 53, 0.2);">
+                  ${targetPkg.gallery.map((gImg, idx) => `
+                    <img src="${gImg}" alt="Gallery ${idx + 1}" style="width: 75px; height: 50px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid ${idx === 0 ? 'var(--sunset-orange)' : 'rgba(255,255,255,0.2)'};" onclick="document.getElementById('pkgModalHeroImg').src = '${gImg}'; this.parentElement.querySelectorAll('img').forEach(el => el.style.borderColor = 'rgba(255,255,255,0.2)'); this.style.borderColor = 'var(--sunset-orange)';" title="Photo ${idx + 1}">
+                  `).join('')}
+                </div>
+              ` : ''}
+              <div class="modal-body">
+                <span class="section-pill" style="margin-bottom:6px;">${targetPkg.duration}</span>
+                <h2 style="font-family:var(--font-serif); font-size:1.6rem; color:#fff; margin-bottom:4px;">${targetPkg.title}</h2>
+                <div style="color:var(--sky-blue); font-size:0.85rem; font-weight:600; margin-bottom:14px;">${targetPkg.route}</div>
+                <p style="color:var(--text-mist); font-size:0.9rem; line-height:1.6; margin-bottom:20px;">${targetPkg.shortDesc}</p>
+                <h4 style="font-family:var(--font-serif); font-size:1.15rem; color:#fff; margin-bottom:12px;">Day-Wise Itinerary</h4>
+                ${(targetPkg.itinerary || []).map(it => `
+                  <div class="itinerary-day-box"><h5>${it.day}: ${it.title}</h5><p>${it.desc}</p></div>
+                `).join('')}
+                <div style="margin-top:20px; display:flex; gap:12px;">
+                  <a href="https://wa.me/916006398962?text=${encodeURIComponent('Hello Aervanta Travels, I would like to book ' + targetPkg.title)}" target="_blank" class="btn btn-primary btn-sm">WhatsApp Quotation</a>
+                  <button class="btn btn-secondary btn-sm" onclick="document.getElementById('packageModal').classList.remove('active');">Close</button>
+                </div>
+              </div>
+            `;
+            modal.classList.add("active");
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          render(btn.getAttribute("data-category"));
+        });
+      });
+
+      render("all");
+    });
+  </script>
+</body>
+</html>

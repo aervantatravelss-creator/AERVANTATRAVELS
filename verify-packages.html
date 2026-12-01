@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kashmir Package Photos Verification Contact Sheet | AERVANTA TRAVELS</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background: #070d18;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 30px 20px;
+    }
+    .sheet-header {
+      max-width: 1200px;
+      margin: 0 auto 30px auto;
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 107, 53, 0.25);
+    }
+    .sheet-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .sheet-subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      max-width: 700px;
+      margin: 0 auto 16px auto;
+    }
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .packages-contact-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 28px;
+    }
+    .contact-card {
+      background: rgba(13, 23, 42, 0.85);
+      border: 1px solid rgba(255, 107, 53, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .card-hero-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #020617;
+      overflow: hidden;
+    }
+    .card-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .card-hero-wrap:hover .card-hero-img {
+      transform: scale(1.04);
+    }
+    .hero-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #ff6b35, #ff8c42);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .format-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7, 13, 24, 0.88);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-content {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-pkg-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .card-slug {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #ff8c42;
+      margin-bottom: 12px;
+    }
+    .location-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #ff6b35;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .location-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .location-desc {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .gallery-thumb-box {
+      position: relative;
+      height: 95px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #020617;
+    }
+    .gallery-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-thumb-label {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(0,0,0,0.75);
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #cbd5e1;
+    }
+    .meta-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.74rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .source-link {
+      color: #38bdf8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .source-link:hover {
+      text-decoration: underline;
+    }
+    .nav-back-bar {
+      max-width: 1280px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-back-bar">
+    <a href="index.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+      <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Return to Homepage
+    </a>
+    <a href="packages.html" class="btn btn-outline-sunset btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+      View All 8 Packages Page <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+    </a>
+  </div>
+
+  <header class="sheet-header">
+    <div style="margin-bottom: 12px;">
+      <span class="badge-verified"><i data-lucide="check-circle-2" style="width: 16px; height: 16px;"></i> 100% Authentic Kashmir Photography Verified</span>
+    </div>
+    <h1 class="sheet-title">Package Imagery Verification Contact Sheet</h1>
+    <p class="sheet-subtitle">
+      Every package is assigned genuine local Kashmir photos stored locally under <code>/public/images/packages/&lt;slug&gt;/</code>.
+      Main card images are sized at 4:3 landscape (2400x1800), accompanied by high-res gallery images and WebP copies.
+    </p>
+  </header>
+
+  <main class="packages-contact-grid">
+
+    <!-- 1. Kashmir Highlights -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-highlights/1.jpg" alt="Dal Lake Shikara" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Highlights</h3>
+        <div class="card-slug">kashmir-highlights</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Dal Lake, Srinagar</div>
+          <div class="location-desc">Traditional carved Shikara boat cruising calm waters against Zabarwan mountain backdrop.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-highlights/2.jpg" alt="Nishat Bagh">
+            <span class="gallery-thumb-label">2.jpg (Nishat Bagh)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-highlights/3.jpg" alt="Gulmarg Devi Temple">
+            <span class="gallery-thumb-label">3.jpg (Gulmarg Valley)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 4.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Dal_Lake,_Srinagar,_Jammu_and_Kashmir.jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Kashmir Paradise Escape -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-paradise-escape/1.jpg" alt="Thajiwas Glacier Sonamarg" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Paradise Escape</h3>
+        <div class="card-slug">kashmir-paradise-escape</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Thajiwas Glacier, Sonamarg</div>
+          <div class="location-desc">Glacial ice slopes, pine groves, and mountain streams of Sonamarg (Meadow of Gold).</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-paradise-escape/2.jpg" alt="Sonamarg Valley">
+            <span class="gallery-thumb-label">2.jpg (Sonamarg Valley)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-paradise-escape/3.jpg" alt="Aru Valley Pahalgam">
+            <span class="gallery-thumb-label">3.jpg (Aru Valley)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 2.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Thajiwas_Glacier,_Sonamarg,_Kashmir_-_Picture_1_(8707802225).jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Kashmir Honeymoon Special -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-honeymoon-special/1.jpg" alt="Sunset Shikara Tour" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Honeymoon Special</h3>
+        <div class="card-slug">kashmir-honeymoon-special</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Dal Lake Sunset Shikara</div>
+          <div class="location-desc">Romantic golden hour cruise on Dal Lake with warm sunset reflections and floral canopies.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-honeymoon-special/2.jpg" alt="Lotus on Nigeen Lake">
+            <span class="gallery-thumb-label">2.jpg (Lotus Blossom)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-honeymoon-special/3.jpg" alt="Betaab Valley">
+            <span class="gallery-thumb-label">3.jpg (Betaab Valley)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 2.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_(9966936105).jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Kashmir Family Holiday -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-family-holiday/1.jpg" alt="Betaab Valley Pahalgam" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Family Holiday</h3>
+        <div class="card-slug">kashmir-family-holiday</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Betaab Valley, Pahalgam</div>
+          <div class="location-desc">Spacious green meadows, gentle rolling lawns, and crystal-clear mountain streams for family walks.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-family-holiday/2.jpg" alt="Shalimar Bagh">
+            <span class="gallery-thumb-label">2.jpg (Shalimar Bagh)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-family-holiday/3.jpg" alt="Aru Valley">
+            <span class="gallery-thumb-label">3.jpg (Aru Hamlet)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 4.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Betab_Valley_pahalgham(the_valley_of_shepherds).jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Gulmarg Snow Adventure -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/gulmarg-snow-adventure/1.jpg" alt="Gulmarg Gondola" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Gulmarg Snow Adventure</h3>
+        <div class="card-slug">gulmarg-snow-adventure</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Gulmarg Gondola & Apharwat</div>
+          <div class="location-desc">World's highest cable car ascending to snowy Apharwat summit with skiers and snow slopes.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/gulmarg-snow-adventure/2.jpg" alt="Gulmarg Snow Ridge">
+            <span class="gallery-thumb-label">2.jpg (Apharwat Ridge)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/gulmarg-snow-adventure/3.jpg" alt="Gulmarg Pine Woods">
+            <span class="gallery-thumb-label">3.jpg (Winter Pines)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 2.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Gondola_or_Cable_car_at_Gulmarg,_Kashmir,_India.jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Kashmir Luxury Retreat -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-luxury-retreat/1.jpg" alt="House boats on Dal Lake" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Luxury Retreat</h3>
+        <div class="card-slug">kashmir-luxury-retreat</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Heritage Houseboats, Dal Lake</div>
+          <div class="location-desc">Royal cedar wood houseboats with hand-carved balconies, Persian carpets, and butler service.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-luxury-retreat/2.jpg" alt="Srinagar Lake Sunset">
+            <span class="gallery-thumb-label">2.jpg (Lakefront Sunset)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-luxury-retreat/3.jpg" alt="Srinagar Panorama">
+            <span class="gallery-thumb-label">3.jpg (Zabarwan Panorama)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 4.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:House_boats_on_Dal_Lake,_Srinagar_5.jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Kashmir Budget Tour -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-budget-tour/1.jpg" alt="Doodhpathri meadow" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Budget Tour</h3>
+        <div class="card-slug">kashmir-budget-tour</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Doodhpathri Valley of Milk</div>
+          <div class="location-desc">Pristine carpet meadows, gushing Shaliganga stream, and evergreen pine slopes of Doodhpathri.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-budget-tour/2.jpg" alt="Nilnag Lake Yusmarg">
+            <span class="gallery-thumb-label">2.jpg (Nilnag Yusmarg)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-budget-tour/3.jpg" alt="Shalimar Chinar">
+            <span class="gallery-thumb-label">3.jpg (Chinar Trees)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 4.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Doude_pather_meadows_upper.jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Kashmir Grand Tour -->
+    <div class="contact-card">
+      <div class="card-hero-wrap">
+        <img src="public/images/packages/kashmir-grand-tour/1.jpg" alt="Pir Panjal Pass" class="card-hero-img">
+        <span class="hero-badge">1.jpg (Card 4:3)</span>
+        <span class="format-badge">2400 x 1800</span>
+      </div>
+      <div class="card-content">
+        <h3 class="card-pkg-title">Kashmir Grand Tour</h3>
+        <div class="card-slug">kashmir-grand-tour</div>
+        <div class="location-box">
+          <div class="location-title"><i data-lucide="map-pin" style="width: 13px; height: 13px; color:#ff6b35;"></i> Pir Panjal Mountain Range</div>
+          <div class="location-desc">Panoramic snow-crested Pir Panjal mountain range at Peer Ki Gali along the historic Mughal Road.</div>
+        </div>
+        <div class="gallery-strip">
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-grand-tour/2.jpg" alt="Habba Khatoon Gurez">
+            <span class="gallery-thumb-label">2.jpg (Habba Khatoon)</span>
+          </div>
+          <div class="gallery-thumb-box">
+            <img src="public/images/packages/kashmir-grand-tour/3.jpg" alt="Baisaran Pahalgam">
+            <span class="gallery-thumb-label">3.jpg (Baisaran Valley)</span>
+          </div>
+        </div>
+        <div class="meta-footer">
+          <span>License: <strong>CC BY-SA 4.0</strong></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Peer_ki_Gali,_Mughal_Road_J%26K.jpg" target="_blank" class="source-link">
+            Source <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer style="text-align: center; margin-top: 40px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.85rem; color: #64748b;">
+    &copy; 2026 AERVANTA TRAVELS • Dhobhiwan, Kunzer, 193404, Kashmir • Prepared by <a href="https://deenxconsultancy.com/" target="_blank" rel="noopener noreferrer" style="color: #ff8c42; font-weight: 600; text-decoration: none;">deenxconsultancy.com</a>
+  </footer>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

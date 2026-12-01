@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | AERVANTA TRAVELS</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b35'><path d='M12 2L2 22h20L12 2zm0 4.5l5.5 11h-11L12 6.5z'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet & Admin Overrides -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Admin Specific Styling */
+    body.admin-body {
+      background-color: #050a14;
+      display: flex;
+      min-height: 100vh;
+      color: var(--text-cloud);
+    }
+
+    .admin-sidebar {
+      width: 280px;
+      background: #081020;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .admin-main {
+      flex: 1;
+      padding: 36px 40px;
+      overflow-y: auto;
+      background: radial-gradient(circle at top right, rgba(255, 107, 53, 0.05), transparent 40%), #050a14;
+    }
+
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-mist);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: 6px;
+    }
+
+    .admin-nav-item:hover, .admin-nav-item.active {
+      background: rgba(255, 107, 53, 0.15);
+      color: #ffffff;
+      border-left: 3px solid var(--sunset-orange);
+    }
+
+    .admin-nav-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--sunset-orange);
+    }
+
+    .admin-card {
+      background: rgba(13, 23, 44, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: rgba(18, 31, 58, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--grad-sunset);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .data-table th, .data-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .data-table th {
+      color: var(--sunset-peach);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      background: rgba(7, 13, 24, 0.5);
+    }
+
+    .data-table tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-status-new {
+      background: rgba(255, 107, 53, 0.2);
+      color: #ff8a5c;
+      border: 1px solid rgba(255, 107, 53, 0.4);
+    }
+    .badge-status-quoted {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .badge-status-closed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .action-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .btn-icon:hover {
+      background: var(--sunset-orange);
+    }
+
+    .btn-icon-danger:hover {
+      background: #ef4444;
+    }
+
+    /* Login Overlay */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #040812;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #0a1324;
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      border-radius: var(--radius-xl);
+      padding: 44px 38px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 107, 53, 0.2);
+    }
+
+    @media (max-width: 900px) {
+      body.admin-body {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+      .admin-main {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- =========================================================================
+       LOGIN GATEWAY OVERLAY
+       ========================================================================= -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="brand-crest" style="margin: 0 auto 20px auto; width: 56px; height: 56px;">
+        <i data-lucide="mountain-snow" style="width: 28px; height: 28px;"></i>
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 1.6rem; color: #fff; margin-bottom: 6px;">AERVANTA TRAVELS</h2>
+      <p style="font-size: 0.85rem; color: var(--text-mist); margin-bottom: 26px;">Management Console & Content Studio</p>
+
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="text-align: left;">
+          <label style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Username</label>
+          <input type="text" id="adminUser" class="form-control" style="width: 100%; margin-top: 5px;" value="admin" required>
+        </div>
+        <div style="text-align: left;">
+          <label style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Security Password</label>
+          <input type="password" id="adminPass" class="form-control" style="width: 100%; margin-top: 5px;" value="kashmir2026" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+          <i data-lucide="unlock" style="width: 16px; height: 16px;"></i>
+          <span>Access Management Portal</span>
+        </button>
+      </form>
+      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 20px;">
+        Default access: User: <code>admin</code> | Pass: <code>kashmir2026</code>
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================= -->
+  <aside class="admin-sidebar">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <div class="brand-crest" style="width: 38px; height: 38px;">
+        <i data-lucide="mountain-snow" style="width: 20px; height: 20px;"></i>
+      </div>
+      <div>
+        <h3 style="font-family: var(--font-serif); font-size: 1.05rem; color: #fff;">AERVANTA</h3>
+        <p style="font-size: 0.72rem; color: var(--sunset-peach); letter-spacing: 1px;">Admin Console</p>
+      </div>
+    </div>
+
+    <nav style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+      <div class="admin-nav-item active" data-tab="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Overview Dashboard</span>
+      </div>
+      <div class="admin-nav-item" data-tab="enquiries">
+        <i data-lucide="inbox"></i>
+        <span>Customer Enquiries</span>
+        <span id="navEnquiryBadge" style="margin-left: auto; background: var(--sunset-orange); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;">0</span>
+      </div>
+      <div class="admin-nav-item" data-tab="packages">
+        <i data-lucide="package"></i>
+        <span>Tour Packages</span>
+      </div>
+      <div class="admin-nav-item" data-tab="destinations">
+        <i data-lucide="map-pin"></i>
+        <span>Destinations</span>
+      </div>
+      <div class="admin-nav-item" data-tab="gallery">
+        <i data-lucide="image"></i>
+        <span>Visual Gallery</span>
+      </div>
+      <div class="admin-nav-item" data-tab="testimonials">
+        <i data-lucide="message-square"></i>
+        <span>Testimonials</span>
+      </div>
+      <div class="admin-nav-item" data-tab="settings">
+        <i data-lucide="settings"></i>
+        <span>Business Details</span>
+      </div>
+    </nav>
+
+    <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 10px;">
+      <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start;">
+        <i data-lucide="external-link" style="width: 15px; height: 15px;"></i> View Live Website
+      </a>
+      <button id="logoutBtn" class="btn btn-outline-sunset btn-sm" style="width: 100%; justify-content: flex-start;">
+        <i data-lucide="log-out" style="width: 15px; height: 15px;"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="admin-main">
+    
+    <!-- TAB 1: OVERVIEW DASHBOARD -->
+    <section class="admin-tab-pane" id="tab-dashboard">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 2rem; color: #fff; margin-bottom: 4px;">Kashmir Tourism Overview</h1>
+          <p style="font-size: 0.9rem; color: var(--text-mist);">Real-time management for AERVANTA TRAVELS (Kunzer, Kashmir)</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <a href="index.html" target="_blank" class="btn btn-primary btn-sm">
+            <i data-lucide="globe" style="width: 15px; height: 15px;"></i> Preview Live Website
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-icon"><i data-lucide="inbox"></i></div>
+          <div>
+            <div class="stat-val" id="statEnquiries">0</div>
+            <div class="stat-lbl">Total Enquiries</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #38bdf8, #0284c7);"><i data-lucide="package"></i></div>
+          <div>
+            <div class="stat-val" id="statPackages">8</div>
+            <div class="stat-lbl">Active Packages</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);"><i data-lucide="map-pin"></i></div>
+          <div>
+            <div class="stat-val" id="statDestinations">10</div>
+            <div class="stat-lbl">Destinations</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #f43f5e, #fb7185);"><i data-lucide="image"></i></div>
+          <div>
+            <div class="stat-val" id="statGallery">12</div>
+            <div class="stat-lbl">Gallery Photos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Enquiries Snapshot -->
+      <div class="admin-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: #fff;">Recent Customer Enquiries</h3>
+          <button class="btn btn-secondary btn-sm" onclick="document.querySelector('[data-tab=enquiries]').click()">
+            View All Enquiries
+          </button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="dashboardRecentEnquiries">
+            <thead>
+              <tr>
+                <th>Guest Name</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Destination</th>
+                <th>Status</th>
+                <th>Quick WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick System Controls -->
+      <div class="admin-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.2);">
+        <div>
+          <h4 style="color: #34d399; font-size: 1.1rem; margin-bottom: 4px;">System Health & Local Storage</h4>
+          <p style="font-size: 0.85rem; color: var(--text-mist);">All edits are instantly synchronized with your browser local storage.</p>
+        </div>
+        <button id="resetDefaultsBtn" class="btn btn-outline-sunset btn-sm">
+          <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i> Restore Factory Content
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ENQUIRIES MANAGER -->
+    <section class="admin-tab-pane" id="tab-enquiries" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Customer Travel Enquiries</h1>
+          <p style="font-size: 0.88rem; color: var(--text-mist);">Inquiries submitted by travelers on the website</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button id="exportCsvBtn" class="btn btn-secondary btn-sm">
+            <i data-lucide="download" style="width: 14px; height: 14px;"></i> Export to CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="enquiriesTable">
+            <thead>
+              <tr>
+                <th>ID & Date</th>
+                <th>Guest Name</th>
+                <th>Phone / WhatsApp</th>
+                <th>Travel Date</th>
+                <th>Group</th>
+                <th>Destination & Package</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rendered by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PACKAGES MANAGER -->
+    <section class="admin-tab-pane" id="tab-packages" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Kashmir Tour Packages (8 Packages)</h1>
+          <p style="font-size: 0.88rem; color: var(--text-mist);">Manage itineraries, durations, images, and highlights</p>
+        </div>
+        <button id="addPackageBtn" class="btn btn-primary btn-sm">
+          <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add New Package
+        </button>
+      </div>
+
+      <div class="admin-card">
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="packagesTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Package Title</th>
+                <th>Duration</th>
+                <th>Route</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rendered by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DESTINATIONS MANAGER -->
+    <section class="admin-tab-pane" id="tab-destinations" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Destinations Management (10 Destinations)</h1>
+          <p style="font-size: 0.88rem; color: var(--text-mist);">Srinagar, Gulmarg, Pahalgam, Sonamarg, Doodhpathri, Yusmarg, Gurez, Lolab, Kokernag, Aharbal</p>
+        </div>
+        <button id="addDestBtn" class="btn btn-primary btn-sm">
+          <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add Destination
+        </button>
+      </div>
+
+      <div class="admin-card">
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="destinationsTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Destination Name</th>
+                <th>Tagline</th>
+                <th>Altitude</th>
+                <th>Distance</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rendered by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GALLERY MANAGER -->
+    <section class="admin-tab-pane" id="tab-gallery" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Visual Photo Gallery</h1>
+          <p style="font-size: 0.88rem; color: var(--text-mist);">Curated high-definition photography of Kashmir</p>
+        </div>
+        <button id="addGalleryBtn" class="btn btn-primary btn-sm">
+          <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add Photo
+        </button>
+      </div>
+
+      <div class="admin-card">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px;" id="adminGalleryGrid">
+          <!-- Rendered by js/admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TESTIMONIALS MANAGER -->
+    <section class="admin-tab-pane" id="tab-testimonials" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Testimonials & Guest Reviews</h1>
+          <p style="font-size: 0.88rem; color: var(--text-mist);">Edit, add or remove traveler feedback</p>
+        </div>
+        <button id="addTestimonialBtn" class="btn btn-primary btn-sm">
+          <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Add Testimonial
+        </button>
+      </div>
+
+      <div class="admin-card">
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="testimonialsTable">
+            <thead>
+              <tr>
+                <th>Guest Name</th>
+                <th>Location</th>
+                <th>Trip Taken</th>
+                <th>Rating</th>
+                <th>Review Snippet</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rendered by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: BUSINESS & CONTACT SETTINGS -->
+    <section class="admin-tab-pane" id="tab-settings" style="display: none;">
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Business & Contact Settings</h1>
+        <p style="font-size: 0.88rem; color: var(--text-mist);">Manage company brand, official phone, WhatsApp number, and addresses</p>
+      </div>
+
+      <div class="admin-card">
+        <form id="settingsForm" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Brand Name</label>
+              <input type="text" id="setBrandName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tagline</label>
+              <input type="text" id="setTagline" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Founder Name</label>
+              <input type="text" id="setFounder" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Co-Founder Name</label>
+              <input type="text" id="setCoFounder" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Business Owners</label>
+              <input type="text" id="setOwner" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Person</label>
+              <input type="text" id="setContactPerson" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Official Phone Number</label>
+              <input type="text" id="setPhone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp Number (with country code, e.g. 916006398962)</label>
+              <input type="text" id="setWhatsapp" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Official Email</label>
+              <input type="email" id="setEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Office Address</label>
+              <input type="text" id="setOfficeAddress" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">About Us Summary (Lead text on homepage)</label>
+            <textarea id="setAboutSummary" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">About Us Story (Detailed paragraph)</label>
+            <textarea id="setAboutStory" class="form-control" rows="4"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 14px;">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="save" style="width: 16px; height: 16px;"></i> Save Business Profile
+            </button>
+            <button type="button" id="backupDataBtn" class="btn btn-secondary">
+              <i data-lucide="download" style="width: 16px; height: 16px;"></i> Download JSON Backup
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit/Add Modal for Packages/Destinations/etc -->
+  <div class="custom-modal" id="adminCrudModal">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <button class="modal-close-btn" id="closeCrudModalBtn">&times;</button>
+      <div class="modal-body" id="adminCrudModalContent">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
