@@ -1230,7 +1230,7 @@ ul, ol {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 400;
+  z-index: 2000;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1248,6 +1248,11 @@ ul, ol {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.toast-error {
+  background: #2b0f16;
+  border-color: #ef4444;
+  color: #fecaca;
 }
 
 /* --------------------------------------------------------------------------

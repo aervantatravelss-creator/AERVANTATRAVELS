@@ -17,18 +17,51 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (loginForm) {
+    const adminUserInput = document.getElementById("adminUser");
+    const adminPassInput = document.getElementById("adminPass");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    const eyeShowIcon = document.getElementById("eyeShowIcon");
+    const eyeHideIcon = document.getElementById("eyeHideIcon");
+    const loginError = document.getElementById("loginError");
+
+    if (togglePassBtn && adminPassInput) {
+      togglePassBtn.addEventListener("click", () => {
+        const isHidden = adminPassInput.type === "password";
+        adminPassInput.type = isHidden ? "text" : "password";
+        if (eyeShowIcon) eyeShowIcon.style.display = isHidden ? "none" : "flex";
+        if (eyeHideIcon) eyeHideIcon.style.display = isHidden ? "flex" : "none";
+        togglePassBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+    }
+
+    const clearLoginError = () => {
+      if (loginError) {
+        loginError.style.display = "none";
+        loginError.textContent = "";
+      }
+    };
+
+    if (adminUserInput) adminUserInput.addEventListener("input", clearLoginError);
+    if (adminPassInput) adminPassInput.addEventListener("input", clearLoginError);
+
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const user = document.getElementById("adminUser").value.trim();
-      const pass = document.getElementById("adminPass").value.trim();
+      const user = adminUserInput ? adminUserInput.value.trim() : "";
+      const pass = adminPassInput ? adminPassInput.value.trim() : "";
 
-      if ((user === "admin" || user === "aervanta") && pass === "kashmir2026") {
+      if ((user === "admin" || user === "aervanta") && pass === "Mohd@121#") {
+        clearLoginError();
         sessionStorage.setItem("aervanta_admin_logged_in", "true");
         loginOverlay.style.display = "none";
         showToast("Welcome to Aervanta Travels Admin Console", "success");
         initDashboard();
       } else {
-        showToast("Invalid credentials. Try admin / kashmir2026", "error");
+        const errorMsg = "Wrong username or password. Please try again.";
+        if (loginError) {
+          loginError.textContent = errorMsg;
+          loginError.style.display = "block";
+        }
+        showToast(errorMsg, "error");
       }
     });
   }
@@ -807,10 +840,17 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(container);
     }
 
+    const iconMap = {
+      success: { name: "check-circle", color: "#10b981" },
+      error: { name: "alert-circle", color: "#ef4444" },
+      info: { name: "info", color: "#ff6b35" }
+    };
+    const icon = iconMap[type] || iconMap.info;
+
     const toast = document.createElement("div");
     toast.className = `toast toast-${type}`;
     toast.innerHTML = `
-      <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" style="width:20px; height:20px; color: ${type === 'success' ? '#10b981' : '#ff6b35'};"></i>
+      <i data-lucide="${icon.name}" style="width:20px; height:20px; color: ${icon.color};"></i>
       <span>${message}</span>
     `;
 

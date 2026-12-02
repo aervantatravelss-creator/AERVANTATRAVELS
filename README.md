@@ -95,7 +95,7 @@ Inspired directly by the high-altitude Himalayan sunset above the clouds (from t
     - Scroll-to-top button.
 
 13. **Comprehensive Admin Management Console (`admin.html`):**
-    - **Login Protected:** Default credentials: Username `admin` | Password `kashmir2026`.
+    - **Login Protected:** Admin login authentication configured in `js/admin.js`.
     - **Dashboard:** Real-time statistics counters.
     - **Enquiry Management:** View all customer bookings, change status (New, Quoted, Booked), 1-tap "Reply on WhatsApp" to client's phone, and Export to CSV.
     - **Package Management:** Add, edit, or delete any of the 8 packages.

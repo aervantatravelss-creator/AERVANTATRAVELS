@@ -256,20 +256,24 @@
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 16px;">
         <div style="text-align: left;">
           <label style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Username</label>
-          <input type="text" id="adminUser" class="form-control" style="width: 100%; margin-top: 5px;" value="admin" required>
+          <input type="text" id="adminUser" class="form-control" style="width: 100%; margin-top: 5px;" placeholder="Enter username" required>
         </div>
         <div style="text-align: left;">
           <label style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Security Password</label>
-          <input type="password" id="adminPass" class="form-control" style="width: 100%; margin-top: 5px;" value="kashmir2026" required>
+          <div style="position: relative; margin-top: 5px;">
+            <input type="password" id="adminPass" class="form-control" style="width: 100%; padding-right: 44px;" placeholder="Enter password" required>
+            <button type="button" id="togglePassBtn" aria-label="Show password" title="Show / Hide password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px;">
+              <span id="eyeShowIcon" style="display: flex; align-items: center;"><i data-lucide="eye" style="width: 18px; height: 18px;"></i></span>
+              <span id="eyeHideIcon" style="display: none; align-items: center;"><i data-lucide="eye-off" style="width: 18px; height: 18px;"></i></span>
+            </button>
+          </div>
         </div>
+        <div id="loginError" role="alert" style="display: none; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.84rem; font-weight: 600; text-align: left;"></div>
         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
           <i data-lucide="unlock" style="width: 16px; height: 16px;"></i>
           <span>Access Management Portal</span>
         </button>
       </form>
-      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 20px;">
-        Default access: User: <code>admin</code> | Pass: <code>kashmir2026</code>
-      </p>
     </div>
   </div>
 
